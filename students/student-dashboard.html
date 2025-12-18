@@ -6,13 +6,14 @@
     <title>Student Dashboard</title>
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="../shared/main.css">
+    <link rel="stylesheet" href="student-dashboard.css">
 </head>
 <body>
     <nav class="navbar navbar-expand-lg navbar-light bg-light">
         <div class="container-fluid">
             <span class="navbar-brand mb-0 h1">Student Dashboard</span>
-            <button class="btn btn-outline-danger" onclick="logout()">Logout</button>
+            <button class="btn btn-outline-danger" onclick="window.studentDashboardController.logout()">Logout</button>
         </div>
     </nav>
     <div class="d-flex justify-content-center align-items-center min-vh-100" style="margin-top: -56px;">
@@ -20,21 +21,15 @@
         <div class="card-body text-center">
             <div class="row g-3">
                 <div class="col-12">
-                    <button class="btn btn-light w-100 py-3 border" onclick="viewAssignments()">
+                    <button class="btn btn-light w-100 py-3 border" onclick="window.studentDashboardController.viewAssignments()">
                         📝 View Assignments
                            <p>Check your current task and due dates</p>
                     </button>
                 </div>
                 <div class="col-12">
-                    <button class="btn btn-light w-100 py-3 border" onclick="checkGrades()">
+                    <button class="btn btn-light w-100 py-3 border" onclick="window.studentDashboardController.checkGrades()">
                         📊 Check Grades
                            <p>View your Academic Performance</p>
-                    </button>
-                </div>
-                <div class="col-12">
-                    <button class="btn btn-light w-100 py-3 border" onclick="feedback()">
-                        💬 Feedback
-                           <p>Read Professors Comments</p>
                     </button>
                 </div>
             </div>
@@ -42,19 +37,6 @@
     </div>
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        function viewAssignments() {
-            window.location.href = 'assignments.html';
-        }
-        function checkGrades() {
-            alert('Checking Grades');
-        }
-        function feedback() {
-            alert('Providing Feedback');
-        }
-        function logout() {
-            window.location.href = 'register.html';
-        }
-    </script>
+    <script src="student-dashboard.js"></script>
 </body>
 </html>

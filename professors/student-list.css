@@ -1,0 +1,301 @@
+/* Student List Styles */
+
+body {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navbar {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.navbar .navbar-brand {
+    font-weight: 600;
+    color: #2c3e50 !important;
+    font-size: 1.5rem;
+}
+
+.btn-outline-danger {
+    border-color: #dc3545;
+    color: #dc3545;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-danger:hover {
+    background-color: #dc3545;
+    border-color: #dc3545;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(220, 53, 69, 0.3);
+}
+
+.btn-outline-secondary {
+    border-color: #6c757d;
+    color: #6c757d;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-secondary:hover {
+    background-color: #6c757d;
+    border-color: #6c757d;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Card Styling */
+.card {
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(15px);
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.card-header {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    color: white;
+    border-radius: 20px 20px 0 0 !important;
+    border: none;
+    padding: 1.5rem;
+}
+
+.card-header h5 {
+    margin: 0;
+    font-weight: 600;
+    font-size: 1.25rem;
+}
+
+/* Student List Items */
+.list-group-item {
+    border: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 1rem 1.5rem;
+    background: transparent;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    color: #2c3e50;
+}
+
+.list-group-item:hover {
+    background: rgba(44, 62, 80, 0.05);
+    transform: translateX(5px);
+}
+
+.list-group-item:last-child {
+    border-bottom: none;
+}
+
+/* Card Body */
+.card-body {
+    padding: 2rem;
+}
+
+.card-body h5 {
+    color: #2c3e50;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+/* Empty State */
+.text-muted {
+    color: #6c757d !important;
+    font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .card-body {
+        padding: 1.75rem;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        font-size: 0.95rem;
+    }
+
+    .navbar .navbar-brand {
+        font-size: 1.4rem;
+    }
+
+    .card {
+        border-radius: 16px;
+        margin-bottom: 1rem;
+    }
+
+    .card-header {
+        padding: 1.25rem;
+    }
+
+    .card-header h5 {
+        font-size: 1.1rem;
+    }
+
+    .card-body {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .card-body h5 {
+        font-size: 1.1rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .list-group-item {
+        padding: 0.875rem 1.25rem;
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar .navbar-brand {
+        font-size: 1.3rem;
+    }
+
+    .card-body {
+        padding: 1.25rem 1rem;
+    }
+
+    .card-header h5 {
+        font-size: 1rem;
+    }
+
+    .card-body h5 {
+        font-size: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .list-group-item {
+        padding: 0.75rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .card-body {
+        padding: 1rem 0.75rem;
+    }
+
+    .card-header {
+        padding: 1rem;
+    }
+
+    .card-header h5 {
+        font-size: 0.95rem;
+    }
+
+    .card-body h5 {
+        font-size: 0.95rem;
+    }
+
+    .list-group-item {
+        padding: 0.625rem 0.75rem;
+        font-size: 0.85rem;
+    }
+
+    .navbar .navbar-brand {
+        font-size: 1.2rem;
+    }
+}
+
+/* Landscape orientation adjustments */
+@media (max-height: 500px) and (orientation: landscape) {
+    .card-body {
+        padding: 0.75rem 0.5rem;
+    }
+
+    .list-group-item {
+        padding: 0.5rem 0.75rem;
+    }
+
+    .card-body h5 {
+        margin-bottom: 0.75rem;
+    }
+}
+
+/* Extra small devices */
+@media (max-width: 360px) {
+    .card-body {
+        padding: 0.75rem 0.5rem;
+    }
+
+    .card-header {
+        padding: 0.75rem;
+    }
+
+    .list-group-item {
+        padding: 0.5rem 0.5rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* Animation for page load */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+/* Hover effects */
+.list-group-item:hover {
+    background: rgba(44, 62, 80, 0.05);
+}
+
+/* Custom scrollbar */
+.list-group {
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.list-group::-webkit-scrollbar {
+    width: 6px;
+}
+
+.list-group::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.list-group::-webkit-scrollbar-thumb {
+    background: rgba(44, 62, 80, 0.3);
+    border-radius: 3px;
+}
+
+.list-group::-webkit-scrollbar-thumb:hover {
+    background: rgba(44, 62, 80, 0.5);
+}
+
+/* Focus states */
+.btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+.list-group-item:focus {
+    outline: none;
+    background: rgba(0, 123, 255, 0.1);
+}
+
+/* Loading state */
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+}

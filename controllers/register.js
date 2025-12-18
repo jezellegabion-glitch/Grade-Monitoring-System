@@ -1,8 +1,9 @@
 // Credentials database
 const credentials = [
-    { email: 'Isaiah.gabion@gmail.com', password: '12345Isaiah' },
-    { email: 'Nikihagosojos@gmail.com', password: 'Niki1234*' },
-    { email: 'Bryangelligo1@gmail.com', password: '1234555bry*' }
+    { email: 'admin@example.com', password: 'admin123', role: 'admin', class: null },
+    { email: 'Isaiah.gabion@gmail.com', password: '12345Isaiah', role: 'professor', class: null },
+    { email: 'Nikihagosojos@gmail.com', password: 'Niki1234*', role: 'student', class: 'BSCS 3-1' },
+    { email: 'Bryangelligo1@gmail.com', password: '1234555bry*', role: 'student', class: 'BSCS 3-2' }
 ];
 
 // Login form submission
@@ -25,7 +26,7 @@ document.getElementById('loginForm').addEventListener('submit', function(e) {
 
     showAlert('Login successful!', 'success');
     setTimeout(() => {
-        showDashboard();
+        showDashboard(user);
     }, 1000);
 });
 
@@ -42,6 +43,16 @@ function showAlert(message, type) {
 }
 
 // Show dashboard
-function showDashboard() {
-    window.location.href = 'student-dashboard.html';
+function showDashboard(user) {
+    // Store user session for other pages to access
+    sessionStorage.setItem('currentUser', JSON.stringify(user));
+
+    // Navigate to appropriate dashboard
+    if (user.role === 'professor') {
+        window.location.href = '../professors/professor-dashboard.html';
+    } else if (user.role === 'admin') {
+        window.location.href = '../admin/dashboard.html';
+    } else {
+        window.location.href = '../students/student-dashboard.html';
+    }
 }

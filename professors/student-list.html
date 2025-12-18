@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student List</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../shared/main.css">
+    <link rel="stylesheet" href="student-list.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1" id="classTitle">Student List</span>
+            <div class="d-flex flex-column">
+                <button class="btn btn-outline-danger mb-1" onclick="logout()">Logout</button>
+                <button class="btn btn-outline-secondary" onclick="goBack()">&#8592;</button>
+            </div>
+        </div>
+    </nav>
+    <div class="d-flex justify-content-center align-items-center min-vh-100" style="margin-top: -56px;">
+        <div class="card shadow" style="max-width: 600px; width: 100%;">
+        <div class="card-body text-center">
+            <h5>Students in <span id="className"></span></h5>
+            <ul class="list-group list-group-flush" id="studentList">
+                <!-- Students will be populated here -->
+            </ul>
+        </div>
+    </div>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Credentials database (copy from register.js)
+        const credentials = [
+            { email: 'Isaiah.gabion@gmail.com', password: '12345Isaiah', role: 'professor', class: null },
+            { email: 'Nikihagosojos@gmail.com', password: 'Niki1234*', role: 'student', class: 'BSCS 3-1' },
+            { email: 'Bryangelligo1@gmail.com', password: '1234555bry*', role: 'student', class: 'BSCS 3-2' }
+        ];
+
+        // Get class from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const className = urlParams.get('class');
+
+        if (className) {
+            document.getElementById('classTitle').textContent = className + ' - Student List';
+            document.getElementById('className').textContent = className;
+
+            const students = credentials.filter(user => user.role === 'student' && user.class === className);
+            const studentList = document.getElementById('studentList');
+
+            if (students.length > 0) {
+                students.forEach(student => {
+                    const li = document.createElement('li');
+                    li.className = 'list-group-item';
+                    li.textContent = student.email;
+                    studentList.appendChild(li);
+                });
+            } else {
+                const li = document.createElement('li');
+                li.className = 'list-group-item';
+                li.textContent = 'No students found in this class.';
+                studentList.appendChild(li);
+            }
+        } else {
+            document.getElementById('className').textContent = 'Unknown Class';
+            const studentList = document.getElementById('studentList');
+            const li = document.createElement('li');
+            li.className = 'list-group-item';
+            li.textContent = 'Invalid class parameter.';
+            studentList.appendChild(li);
+        }
+
+        function goBack() {
+            window.location.href = 'monitor-class.html';
+        }
+
+        function logout() {
+            window.location.href = '../shared/register.html';
+        }
+    </script>
+</body>
+</html>

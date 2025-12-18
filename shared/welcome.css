@@ -1,0 +1,282 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #2D404D 0%, #3c7aa6 100%);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+.welcome-container {
+    text-align: center;
+    max-width: 800px;
+    width: 100%;
+    padding: 1rem;
+}
+
+.welcome-content {
+    background: rgba(48, 74, 91, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 2.5rem;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.welcome-content:hover {
+    transform: translateY(-5px);
+}
+
+.welcome-title {
+    font-size: 3rem;
+    margin-bottom: 1.25rem;
+    color: #FFD16E;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    line-height: 1.2;
+}
+
+.welcome-subtitle {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    color: rgb(206, 230, 170);
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    border: none;
+    color: white;
+    padding: 0.875rem 2rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #3730a3 0%, #5b21b6 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(79, 70, 229, 0.4);
+    color: white;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .welcome-container {
+        max-width: 700px;
+        padding: 1.5rem;
+    }
+
+    .welcome-content {
+        padding: 2rem;
+    }
+
+    .welcome-title {
+        font-size: 2.5rem;
+    }
+
+    .welcome-subtitle {
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 1rem;
+    }
+
+    .welcome-container {
+        max-width: 100%;
+        padding: 1rem;
+    }
+
+    .welcome-content {
+        padding: 2rem 1.5rem;
+        border-radius: 12px;
+    }
+
+    .welcome-title {
+        font-size: 2.25rem;
+        margin-bottom: 1rem;
+    }
+
+    .welcome-subtitle {
+        font-size: 1.2rem;
+        margin-bottom: 1.5rem;
+        line-height: 1.5;
+    }
+
+    .btn-primary {
+        padding: 0.75rem 1.5rem;
+        font-size: 1.1rem;
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 576px) {
+    .welcome-container {
+        padding: 0.75rem;
+    }
+
+    .welcome-content {
+        padding: 1.5rem 1rem;
+        border-radius: 10px;
+    }
+
+    .welcome-title {
+        font-size: 2rem;
+        margin-bottom: 0.875rem;
+    }
+
+    .welcome-subtitle {
+        font-size: 1.1rem;
+        margin-bottom: 1.25rem;
+        line-height: 1.4;
+    }
+
+    .btn-primary {
+        padding: 0.75rem 1.25rem;
+        font-size: 1rem;
+        width: 100%;
+        max-width: 250px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 0.5rem;
+    }
+
+    .welcome-content {
+        padding: 1.25rem 0.875rem;
+    }
+
+    .welcome-title {
+        font-size: 1.75rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .welcome-subtitle {
+        font-size: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .btn-primary {
+        padding: 0.625rem 1rem;
+        font-size: 0.95rem;
+        max-width: 200px;
+        min-height: 44px; /* Touch target */
+    }
+}
+
+@media (max-width: 360px) {
+    .welcome-content {
+        padding: 1rem 0.75rem;
+    }
+
+    .welcome-title {
+        font-size: 1.5rem;
+        margin-bottom: 0.625rem;
+    }
+
+    .welcome-subtitle {
+        font-size: 0.95rem;
+        margin-bottom: 0.875rem;
+    }
+
+    .btn-primary {
+        padding: 0.625rem 0.875rem;
+        font-size: 0.9rem;
+        max-width: 180px;
+        min-height: 42px;
+    }
+}
+
+/* Landscape orientation adjustments */
+@media (max-height: 500px) and (orientation: landscape) {
+    body {
+        padding: 0.5rem;
+    }
+
+    .welcome-content {
+        padding: 1rem;
+    }
+
+    .welcome-title {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .welcome-subtitle {
+        font-size: 0.9rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .btn-primary {
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+    }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .welcome-content {
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .welcome-content,
+    .btn-primary {
+        transition: none;
+    }
+
+    .welcome-content:hover {
+        transform: none;
+    }
+
+    .btn-primary:hover {
+        transform: none;
+    }
+}
+
+/* Print styles */
+@media print {
+    body {
+        background: white !important;
+        color: black !important;
+    }
+
+    .welcome-content {
+        background: white !important;
+        color: black !important;
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+    }
+
+    .welcome-title {
+        color: #2c3e50 !important;
+    }
+
+    .welcome-subtitle {
+        color: #6c757d !important;
+    }
+
+    .btn-primary {
+        display: none !important;
+    }
+}
